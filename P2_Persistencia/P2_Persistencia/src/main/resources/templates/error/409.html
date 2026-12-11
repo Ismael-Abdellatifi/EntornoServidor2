@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Conflicto')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}"></header>
+<main class="contenedor">
+    <h1>409 - No se puede completar la operación</h1>
+    <p th:text="${mensaje}">Hay datos relacionados.</p>
+    <a th:href="@{/equipos}" class="boton-secundario">Volver a equipos</a>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('No encontrado')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}"></header>
+<main class="contenedor">
+    <h1>404 - No encontrado</h1>
+    <p th:text="${mensaje}">Lo que buscas no existe.</p>
+    <a th:href="@{/jugadores}" class="boton-secundario">Volver al listado</a>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

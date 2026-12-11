@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+
+
+<head th:fragment="head(titulo)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${titulo} + ' | Fuchebol Champagne'">Fuchebol Champagne</title>
+    <link rel="stylesheet" th:href="@{/estilos.css}">
+</head>
+
+<body>
+
+
+<header th:fragment="cabecera" class="cabecera">
+    <a th:href="@{/jugadores}" class="logo">⚽ Fuchebol Champagne</a>
+    <nav>
+        <a th:href="@{/jugadores}">Jugadores</a>
+        <a th:href="@{/jugadores/nuevo}">Nuevo jugador</a>
+        <a th:href="@{/equipos}">Equipos</a>
+    </nav>
+</header>
+
+
+<footer th:fragment="pie" class="pie">
+    <p>Proyecto DAW · Persistencia con Spring Boot</p>
+</footer>
+
+</body>
+</html>

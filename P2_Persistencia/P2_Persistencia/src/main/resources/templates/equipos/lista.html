@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Equipos')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main class="contenedor">
+    <h1>Equipos</h1>
+
+    <p th:if="${mensaje}" class="mensaje" th:text="${mensaje}"></p>
+
+    <!-- Lista de equipos con cuántos jugadores tiene cada uno -->
+    <div class="tabla-scroll">
+        <table>
+            <thead>
+            <tr>
+                <th>Equipo</th>
+                <th>Ciudad</th>
+                <th>Estadio</th>
+                <th>Jugadores</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="e : ${equipos}">
+                <td th:text="${e.nombre()}"></td>
+                <td th:text="${e.ciudad()}"></td>
+                <td th:text="${e.estadio()}"></td>
+                <td th:text="${e.numJugadores()}"></td>
+                <td>
+                    <!-- Si tiene jugadores no se puede borrar (sale el 409) -->
+                    <form th:action="@{/equipos/{id}/borrar(id=${e.id()})}" method="post" class="en-linea">
+                        <button type="submit" class="boton-peligro">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Formulario para crear un equipo -->
+    <h2>Nuevo equipo</h2>
+    <!--/*@thymesVar id="formulario" type="com.example.P2_Persistencia.dto.EquipoFormulario"*/-->
+    <form th:action="@{/equipos}" th:object="${formulario}" method="post" class="formulario">
+        <label>Nombre
+            <input type="text" th:field="*{nombre}">
+            <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+        </label>
+
+        <label>Ciudad
+            <input type="text" th:field="*{ciudad}">
+            <span class="error" th:if="${#fields.hasErrors('ciudad')}" th:errors="*{ciudad}"></span>
+        </label>
+
+        <label>Estadio
+            <input type="text" th:field="*{estadio}">
+            <span class="error" th:if="${#fields.hasErrors('estadio')}" th:errors="*{estadio}"></span>
+        </label>
+
+        <label>Año de fundación
+            <input type="number" th:field="*{anioFundacion}">
+            <span class="error" th:if="${#fields.hasErrors('anioFundacion')}" th:errors="*{anioFundacion}"></span>
+        </label>
+
+        <div class="botones">
+            <button type="submit">Crear equipo</button>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

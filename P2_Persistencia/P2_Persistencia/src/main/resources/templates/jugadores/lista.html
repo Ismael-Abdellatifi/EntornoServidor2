@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head('Jugadores')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}"></header>
+
+<main class="contenedor">
+    <h1>Jugadores</h1>
+
+    <!-- Mensaje después de crear, editar, borrar... -->
+    <p th:if="${mensaje}" class="mensaje" th:text="${mensaje}"></p>
+
+    <!-- Filtros (formulario GET, así se quedan en la URL) -->
+    <form th:action="@{/jugadores}" method="get" class="filtros">
+        <input type="text" name="texto" th:value="${texto}" placeholder="Buscar por nombre...">
+
+        <select name="equipoId">
+            <option value="">Todos los equipos</option>
+            <option th:each="e : ${equipos}"
+                    th:value="${e.id}"
+                    th:text="${e.nombre}"
+                    th:selected="${e.id == equipoId}"></option>
+        </select>
+
+        <select name="estado">
+            <option value="">Todos los estados</option>
+            <option th:each="es : ${estados}"
+                    th:value="${es}"
+                    th:text="${es.etiqueta}"
+                    th:selected="${es == estado}"></option>
+        </select>
+
+        <button type="submit">Filtrar</button>
+        <a th:href="@{/jugadores}" class="boton-secundario">Limpiar</a>
+    </form>
+
+    <p th:if="${pagina.empty}">No hay jugadores con esos filtros.</p>
+
+    <div class="tabla-scroll" th:unless="${pagina.empty}">
+        <table>
+            <thead>
+            <tr>
+                <!-- Al pulsar una cabecera ordena por esa columna (y cambia asc/desc) -->
+                <th><a th:href="@{/jugadores(page=0, size=${pagina.size}, texto=${texto}, equipoId=${equipoId}, estado=${estado},
+                        sort=${'dorsal,' + (ordenCampo == 'dorsal' and ordenDir == 'asc' ? 'desc' : 'asc')})}">Dorsal</a></th>
+                <th><a th:href="@{/jugadores(page=0, size=${pagina.size}, texto=${texto}, equipoId=${equipoId}, estado=${estado},
+                        sort=${'apellidos,' + (ordenCampo == 'apellidos' and ordenDir == 'asc' ? 'desc' : 'asc')})}">Jugador</a></th>
+                <th><a th:href="@{/jugadores(page=0, size=${pagina.size}, texto=${texto}, equipoId=${equipoId}, estado=${estado},
+                        sort=${'equipo.nombre,' + (ordenCampo == 'equipo.nombre' and ordenDir == 'asc' ? 'desc' : 'asc')})}">Equipo</a></th>
+                <th>Posición</th>
+                <th><a th:href="@{/jugadores(page=0, size=${pagina.size}, texto=${texto}, equipoId=${equipoId}, estado=${estado},
+                        sort=${'fechaNacimiento,' + (ordenCampo == 'fechaNacimiento' and ordenDir == 'asc' ? 'desc' : 'asc')})}">Nacimiento</a></th>
+                <th>Estado</th>
+                <th>Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Como el DTO es un record, accedo a los datos con nombre() -->
+            <tr th:each="j : ${pagina.content}">
+                <td th:text="${j.dorsal()}"></td>
+                <td th:text="${j.nombre() + ' ' + j.apellidos()}"></td>
+                <td th:text="${j.equipoNombre()}"></td>
+                <td th:text="${j.posicion().etiqueta}"></td>
+                <td th:text="${#temporals.format(j.fechaNacimiento(), 'dd/MM/yyyy')}"></td>
+                <td>
+                    <span class="estado"
+                          th:classappend="${j.estadoJugador().name().toLowerCase()}"
+                          th:text="${j.estadoJugador().etiqueta}"></span>
+                </td>
+                <td class="acciones">
+                    <!-- Cambio rápido de estado (POST) -->
+                    <form th:action="@{/jugadores/{id}/estado(id=${j.id()})}" method="post" class="en-linea">
+                        <select name="nuevoEstado">
+                            <option th:each="es : ${estados}"
+                                    th:value="${es}"
+                                    th:text="${es.etiqueta}"
+                                    th:selected="${es == j.estadoJugador()}"></option>
+                        </select>
+                        <!-- Mando los filtros para volver a la misma página -->
+                        <input type="hidden" name="texto" th:value="${texto}">
+                        <input type="hidden" name="equipoId" th:value="${equipoId}">
+                        <input type="hidden" name="estado" th:value="${estado}">
+                        <input type="hidden" name="page" th:value="${pagina.number}">
+                        <input type="hidden" name="sort" th:value="${ordenCampo + ',' + ordenDir}">
+                        <button type="submit">Cambiar</button>
+                    </form>
+
+                    <a th:href="@{/jugadores/{id}/editar(id=${j.id()})}" class="boton-secundario">Editar</a>
+
+                    <!-- Borrar siempre por POST -->
+                    <form th:action="@{/jugadores/{id}/borrar(id=${j.id()})}" method="post" class="en-linea">
+                        <input type="hidden" name="texto" th:value="${texto}">
+                        <input type="hidden" name="equipoId" th:value="${equipoId}">
+                        <input type="hidden" name="estado" th:value="${estado}">
+                        <input type="hidden" name="page" th:value="${pagina.number}">
+                        <input type="hidden" name="sort" th:value="${ordenCampo + ',' + ordenDir}">
+                        <button type="submit" class="boton-peligro">Borrar</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Paginación: los enlaces mantienen filtros y orden -->
+    <nav class="paginacion" th:if="${pagina.totalPages > 1}">
+        <a th:if="${pagina.hasPrevious()}"
+           th:href="@{/jugadores(page=${pagina.number - 1}, size=${pagina.size}, sort=${ordenCampo + ',' + ordenDir},
+                   texto=${texto}, equipoId=${equipoId}, estado=${estado})}">« Anterior</a>
+
+        <a th:each="i : ${#numbers.sequence(0, pagina.totalPages - 1)}"
+           th:href="@{/jugadores(page=${i}, size=${pagina.size}, sort=${ordenCampo + ',' + ordenDir},
+                   texto=${texto}, equipoId=${equipoId}, estado=${estado})}"
+           th:text="${i + 1}"
+           th:classappend="${i == pagina.number} ? 'actual'"></a>
+
+        <a th:if="${pagina.hasNext()}"
+           th:href="@{/jugadores(page=${pagina.number + 1}, size=${pagina.size}, sort=${ordenCampo + ',' + ordenDir},
+                   texto=${texto}, equipoId=${equipoId}, estado=${estado})}">Siguiente »</a>
+    </nav>
+
+    <p class="total" th:text="${pagina.totalElements} + ' jugadores en total'"></p>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

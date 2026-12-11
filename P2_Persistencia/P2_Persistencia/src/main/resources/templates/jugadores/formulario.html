@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: head(${jugadorId == null} ? 'Nuevo jugador' : 'Editar jugador')}"></head>
+<body>
+<header th:replace="~{fragmentos :: cabecera}"></header>
+<main class="contenedor">
+    <h1 th:text="${jugadorId == null}? 'Nuevo Jugador' : 'Editar Jugador'"></h1>
+    <!-- Si no hay jugadorId crea (POST /jugadores), si hay edita (POST /jugadores/{id}) -->
+    <form th:action="${jugadorId == null} ? @{/jugadores} : @{/jugadores/{id}(id=${jugadorId})}"
+          th:object="${formulario}" method="post" class="formulario">
+        <label>Nombre
+            <input type="text" th:field="*{nombre}"/>
+            <span class="error" th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}"></span>
+        </label>
+        <label>Apellidos
+            <input type="text" th:field="*{apellidos}"/>
+            <span class="error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></span>
+        </label>
+        <label>Dorsal
+            <input type="number" th:field="*{dorsal}"/>
+            <span class="error" th:if="${#fields.hasErrors('dorsal')}" th:errors="*{dorsal}"></span>
+        </label>
+        <label>Fecha de Nacimiento
+            <input type="date" th:field="*{fechaNacimiento}"/>
+            <span class="error" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}"></span>
+        </label>
+
+        <!-- Desplegable de equipos cargado desde la base de datos -->
+        <label>Equipo
+            <select th:field="*{equipoId}">
+                <option value=""> -- Elige Equipo --</option>
+                <option th:each="e : ${equipos}" th:value="${e.id}" th:text="${e.nombre}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('equipoId')}" th:errors="*{equipoId}"></span>
+        </label>
+        <!-- Desplegable de equipos cargado desde la base de datos -->
+        <label>Posicion
+            <select th:field="*{posicion}">
+                <option value=""> -- Elige Posicion --</option>
+                <option th:each="p : ${posiciones}" th:value="${p}" th:text="${p.etiqueta}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('posicion')}" th:errors="*{posicion}"></span>
+        </label>
+        <label>Estado
+            <select th:field="*{estadoJugador}">
+                <option value=""> -- Elige Estado --</option>
+                <option th:each="es : ${estados}" th:value="${es}" th:text="${es.etiqueta}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('estadoJugador')}" th:errors="*{estadoJugador}"></span>
+        </label>
+        <div class="botones">
+            <button type="submit" class="boton">Guardar</button>
+            <a th:href="@{/jugadores}" class="boton-secundario">Cancelar</a>
+        </div>
+    </form>
+</main>
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>
