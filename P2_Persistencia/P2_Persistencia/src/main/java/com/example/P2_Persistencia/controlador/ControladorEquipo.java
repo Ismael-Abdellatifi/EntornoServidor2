@@ -25,6 +25,14 @@ public class ControladorEquipo {
         model.addAttribute("formulario", new EquipoFormulario());
         return "equipos/lista";
     }
+    /*
+     * [CHECKLIST DE DEPURACIÓN — ControladorEquipo]
+     * - Breakpoint en crear() con el formulario vacío: hasErrors() es true y se vuelve
+     *   a la vista con los mensajes y la lista de equipos cargada.
+     * - Probado nombre repetido ("real madrid"): sale "Ya existe un equipo con este nombre".
+     * - Al crear o borrar bien, la pestaña Network muestra un 302 (POST/Redirect/GET).
+     * - El controlador solo usa EquipoServicio, nunca el repositorio.
+     */
     // Crea un equipo nuevo
     @PostMapping
     public String crear(@Valid @ModelAttribute("formulario") EquipoFormulario formulario, BindingResult resultado, Model model,

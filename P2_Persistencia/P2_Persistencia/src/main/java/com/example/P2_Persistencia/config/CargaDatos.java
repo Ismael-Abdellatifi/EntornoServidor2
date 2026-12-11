@@ -31,6 +31,12 @@ public class CargaDatos implements CommandLineRunner {
         this.jugadorRepositorio = jugadorRepositorio;
         this.competicionRepositorio = competicionRepositorio;
     }
+    /*
+     * [CHECKLIST DE DEPURACIÓN — Carga inicial]
+     * - Primera ejecución con la BD vacía: se insertan 3 competiciones, 5 equipos y 25 jugadores.
+     * - Segunda ejecución: equipoRepositorio.count() > 0 y no se inserta nada (no se duplica).
+     * - @Transactional: si falla algún INSERT no se queda la carga a medias.
+     */
     @Override
     @Transactional
     public void run(String... args) {

@@ -13,6 +13,15 @@ import java.util.Set;
 // Tabla de equipos.
 // Un equipo tiene muchos jugadores y puede jugar en varias competiciones.
 // No uso @Data porque con las relaciones se puede quedar en bucle.
+/*
+ * [CHECKLIST DE DEPURACIÓN — Entidad Equipo]
+ * - Relación 1:N con Jugador (mappedBy = "equipo") sin cascada de borrado:
+ *   borrar un equipo con jugadores da error de FK y sale la página 409.
+ * - Relación N:M con Competicion: en MySQL se crea la tabla equipo_competicion
+ *   con las columnas equipo_id y competicion_id.
+ * - addCompeticion()/removeCompeticion() mantienen sincronizados los dos lados.
+ * - Sin @Data de Lombok para evitar bucles infinitos en toString/hashCode.
+ */
 @Entity
 @Table(name = "equipos")
 @Getter

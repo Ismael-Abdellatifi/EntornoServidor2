@@ -22,5 +22,11 @@ public interface EquipoRepositorio extends JpaRepository<Equipo, Long> {
             GROUP BY e.id, e.nombre, e.ciudad, e.estadio
             ORDER BY e.nombre
 """)
+    /*
+     * [CHECKLIST DE DEPURACIÓN — EquipoRepositorio]
+     * - Consola (show-sql=true): la vista de equipos lanza 1 sola consulta con LEFT JOIN + GROUP BY.
+     * - Gracias al LEFT JOIN el Real Betis (sin jugadores) aparece con 0 jugadores.
+     * - Proyección directa al DTO EquipoResumenDto con "SELECT new ...".
+     */
     List<EquipoResumenDto> listarConNumeroJugadores();
 }

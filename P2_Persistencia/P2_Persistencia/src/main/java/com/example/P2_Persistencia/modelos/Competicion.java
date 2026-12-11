@@ -9,6 +9,11 @@ import java.util.HashSet;
 import java.util.Set;
 // Tabla de competiciones (LaLiga, Copa del Rey, Champions...).
 // No se puede repetir la misma competición en la misma temporada.
+/*
+ * [CHECKLIST DE DEPURACIÓN — Entidad Competicion]
+ * - Restricción única uk_competicion_nombre_temporada creada en MySQL.
+ * - Lado inverso de la N:M (mappedBy = "competiciones"): la tabla intermedia la gestiona Equipo.
+ */
 @Entity
 @Table(name = "competiciones",
 uniqueConstraints = @UniqueConstraint(

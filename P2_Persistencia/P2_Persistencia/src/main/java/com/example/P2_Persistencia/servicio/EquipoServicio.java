@@ -42,6 +42,13 @@ public class EquipoServicio {
     }
     // Borra un equipo.
     // Si tiene jugadores la base de datos no deja borrarlo y salta
+    /*
+     * [CHECKLIST DE DEPURACIÓN — EquipoServicio]
+     * - Breakpoint en borrar() con el Real Madrid: el DELETE falla por la FK de jugadores,
+     *   salta DataIntegrityViolationException y ManejadorErrores enseña el 409.
+     * - Breakpoint en borrar() con el Real Betis: se borra y la transacción hace commit.
+     * - Con un id que no existe salta RecusoNoEncontrado -> página 404.
+     */
     @Transactional
     public void borrar(Long id){
         Equipo e = equipoRepositorio.findById(id).orElseThrow(()-> new RecusoNoEncontrado("No existe ningun equipo con id "+ id));

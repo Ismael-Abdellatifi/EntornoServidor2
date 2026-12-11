@@ -9,6 +9,14 @@ import java.time.LocalDate;
 // Tabla de jugadores. Es la entidad principal de la app.
 // Un jugador pertenece a un solo equipo.
 // No puede haber dos jugadores con el mismo dorsal en el mismo equipo.
+/*
+ * [CHECKLIST DE DEPURACIÓN — Entidad Jugador]
+ * - Al arrancar, en consola sale el CREATE TABLE jugadores con la FK equipo_id
+ *   y la restricción única uk_jugador_equipo_dorsal (dorsal + equipo).
+ * - posicion y estado_jugador se guardan como texto (EnumType.STRING), comprobado en MySQL.
+ * - fecha_nacimiento (LocalDate) se guarda como columna DATE.
+ * - @ManyToOne LAZY: el equipo no se carga hasta que se usa (solo dentro de @Transactional).
+ */
 @Entity
 @Table(name = "jugadores",
 uniqueConstraints = @UniqueConstraint(name = "uk_jugador_equipo_dorsal",
